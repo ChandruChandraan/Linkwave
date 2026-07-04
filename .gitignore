@@ -1,0 +1,19 @@
+# Unreal build output (always regenerated — never commit)
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.sln
+*.suo
+*.VC.db
+*.VC.opendb
+*.opensdf
+*.sdf
+
+# OS cruft
+Thumbs.db
+.DS_Store

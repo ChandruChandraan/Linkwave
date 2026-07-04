@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+
+	<init>
+		<log text="Linkwave UPL init"/>
+	</init>
+
+	<androidManifestUpdates>
+		<addPermission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"/>
+		<addPermission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30"/>
+		<addPermission android:name="android.permission.BLUETOOTH_SCAN"/>
+		<addPermission android:name="android.permission.BLUETOOTH_CONNECT"/>
+		<addPermission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+		<addPermission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+		<addPermission android:name="android.permission.ACCESS_WIFI_STATE"/>
+		<addPermission android:name="android.permission.CHANGE_WIFI_STATE"/>
+
+		<addElements tag="manifest">
+			<uses-feature android:name="android.hardware.bluetooth_le" android:required="false"/>
+		</addElements>
+	</androidManifestUpdates>
+
+	<!-- Copies the Java bridge class into the generated Gradle project's source tree. -->
+	<resourceCopies>
+		<copyDir src="$S(PluginDir)/Source/Linkwave/Private/Android/Java" dst="$S(BuildDir)/src" force="true"/>
+	</resourceCopies>
+
+	<!-- Forward the GameActivity's permission-request callback into the helper so RequestPermissions() resolves. -->
+	<gameActivityOnRequestPermissionsResultAdditions>
+		<insert>
+			com.linkwave.LinkwaveHelper.OnRequestPermissionsResult(requestCode, permissions, grantResults);
+		</insert>
+	</gameActivityOnRequestPermissionsResultAdditions>
+
+</root>
